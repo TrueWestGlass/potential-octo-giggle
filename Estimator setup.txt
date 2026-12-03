@@ -1,0 +1,30 @@
+TANTALUS WEBSITE: SETTING UP THE PRICE ESTIMATOR
+
+The estimator on the website currently uses SAMPLE PRICES. Before the site goes
+live, put in Tantalus's real rates.
+
+1. Open index.html in a text editor and search for:  var ESTIMATOR
+2. Change the numbers. Each price is a low and a high, in Canadian dollars,
+   installed:
+     materials   price per square foot of roof, for each roof type
+     siding      price per square foot of wall for metal siding
+     tearOff     cost per square foot to remove the old roof, by type
+     pitch       "labour" is a multiplier for steeper roofs (1.20 = +20%)
+     shape       multiplier for hips, valleys and dormers
+     perItem     cost to flash each skylight or chimney
+     access      multiplier for water access and helicopter jobs
+                 (1.15 = +15%); helicopter time itself is not included
+3. Set  showSampleNotice: false  so the "Sample prices" note disappears.
+
+HOW QUOTE REQUESTS ARRIVE
+
+By default, "Send quote request" opens the visitor's email app with their
+answers and the price range filled in, addressed to steve@tantalusroofing.com.
+
+To have requests sent straight from the page instead (no email app needed),
+sign up for a form service such as Formspree, or use the web host's form
+handler, and paste its URL into  formEndpoint: ''
+
+The roof size is worked out from the building's length and width, plus
+10% for overhangs and an allowance for the roof's pitch. Visitors can also
+enter a roof area directly. All of these figures are in the same settings block.
